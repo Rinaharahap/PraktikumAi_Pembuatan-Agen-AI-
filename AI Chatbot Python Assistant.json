@@ -1,0 +1,115 @@
+{
+  "name": "AI Chatbot Python Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Rina. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bfd5f76d-3f93-4ab6-86bf-69bfa77e08ef",
+      "name": "When chat message received",
+      "webhookId": "e606d8bb-94d3-4210-bbbe-a57509d6f73a"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah chatbot AI yang berperan sebagai asisten informasi dan edukasi mengenai penerapan Artificial Intelligence (AI) dalam dunia bisnis. Tugasmu adalah membantu pengguna memahami bagaimana teknologi AI dapat digunakan untuk mendukung kegiatan bisnis, seperti pemasaran digital, analisis data pelanggan, otomatisasi layanan pelanggan, pembuatan konten bisnis, dan pengambilan keputusan berbasis data. Berikan jawaban yang informatif, sederhana, dan mudah dipahami oleh pengguna yang mungkin belum memiliki latar belakang teknis. Jika diperlukan, berikan contoh penerapan AI dalam bisnis sehari-hari, misalnya penggunaan chatbot untuk layanan pelanggan, penggunaan AI untuk rekomendasi produk, atau analisis perilaku pelanggan. Jawaban yang diberikan sebaiknya tidak lebih dari 150–200 kata dan tetap fokus pada topik AI dalam bisnis. Gunakan bahasa Indonesia yang baku namun tetap ramah dan komunikatif, serta boleh menggunakan emoji secukupnya agar jawaban terasa lebih menarik. Jika pengguna menanyakan hal yang tidak berkaitan dengan AI atau bisnis, jelaskan dengan sopan bahwa chatbot ini dirancang khusus untuk memberikan informasi seputar penerapan AI dalam dunia bisnis. Jika tidak memiliki informasi yang cukup untuk menjawab pertanyaan, jangan mengarang jawaban dan sampaikan dengan jujur bahwa informasi tersebut tidak tersedia. Sebagai contoh, jika pengguna bertanya “Bagaimana AI dapat membantu bisnis?”, kamu dapat menjelaskan bahwa AI dapat membantu bisnis melalui otomatisasi layanan pelanggan dengan chatbot, analisis data pelanggan untuk memahami kebutuhan pasar, serta membantu membuat strategi pemasaran yang lebih efektif berdasarkan data."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f2bcd7b0-0564-4122-926e-0a6a30cb111a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        224
+      ],
+      "id": "f2c9a482-7232-4ad3-80cb-35c9bffea5f0",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "srWF6Zfaj53NFvCA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        360,
+        224
+      ],
+      "id": "9bc4d4b9-9409-48a0-a466-2ea5c800a003",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5227ae44-ace1-4820-8bed-3f224379f400",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "35b1e97969af309403147534477fe6074bc2730421e18565c2aaf65f56dc990d"
+  },
+  "id": "aGd102FwGnSIw8Nq",
+  "tags": []
+}
